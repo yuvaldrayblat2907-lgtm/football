@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>football game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scoreboard">
+        <!-- הניקוד הראשי -->
+        <div id="score">0</div>
+        
+        <!-- מד מטרת הניקוד והשלב -->
+        <div id="game-status-bar">
+            <span>🎯 מטרה: <b id="target-score">20</b></span>
+            <span class="divider">|</span>
+            <span>🏆 שלב: <b id="level">1</b></span>
+        </div>
+    </div>
+
+    <button id="btn"></button>
+
+    <!-- מסך הודעות מעוצב למשחק שיציג ניצחון -->
+    <div id="game-message" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.9); color: white; flex-direction: column; justify-content: center; align-items: center; z-index: 1000; font-family: sans-serif; font-size: 30px; text-align: center; direction: rtl;">
+        <h1 id="message-title" style="margin-bottom: 10px; font-size: 45px;"></h1>
+        <p id="message-sub" style="margin-bottom: 25px; font-size: 22px; color: #bbb;"></p>
+        <button id="restart-btn" style="padding: 12px 30px; font-size: 22px; cursor: pointer; background-color: #ffaa00; color: black; border: none; border-radius: 8px; font-weight: bold;">המשך</button>
+    </div>
+
+    <script src="code.js"></script>
+</body>
+</html>
