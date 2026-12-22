@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>football game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="football-helmet.png">
+    <style>
+         #bonus-ball {
+    background-image: url('ball.avif');
+    width: 110px;
+    height: 110px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    filter: drop-shadow(0 0 18px #ffaa00);
+    animation: pulseBonus 0.45s infinite alternate;
+}
+
+@keyframes pulseBonus {
+    from { transform: scale(1); }
+    to { transform: scale(1.18); }
+}
+ 
+ 
+ 
+ #btn {
+  background-image: url('ball.avif');
+  width: 150px;  
+  height: 100px; 
+  background-size: contain;      
+  background-repeat: no-repeat;  
+  background-position: center;   
+  background-color: transparent; 
+  border: none;                  
+  cursor: pointer;
+
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform: translateX(-50%);
+  animation: move 5s infinite;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-image: url('football.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    overflow-x: hidden; 
+    position: relative;
+}
+
+#score {
+  background-image: url('yuval.jpg');
+  background-size: 100% 100%;
+  width: 320px;
+  height: 140px;
+  border-radius: 18px; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ffaa00;
+  font-size: 36px;
+  font-family: monospace;
+}
+@keyframes move {
+  0% {
+    transform: translate(-50%, 50%);
+  }
+  10% {
+    transform: translate(-50%, 50%) rotate(45deg);
+  }
+  20% {
+
+    transform: translate(-50%, -35vh);
+  }
+  30% {
+    transform: translate(-50%, -35vh) rotate(-90deg);
+  }
+  40% {
+    transform: translate(-50%, -35vh) rotate(180deg);
+  }
+  50% {
+
+    transform: translate(-50%, 35vh);
+  }
+  60% {
+   
+    transform: translate(35vw, 0);
+  }
+  70% {
+    transform: translate(35vw, 0) rotate(270deg);
+  }
+  80% {
+    
+    transform: translate(-35vw, -25vh);
+  }
+  90% {
+    transform: translate(-35vw, -25vh) rotate(360deg);
+  }
+  100% {
+  
+    transform: translate(-50%, 50%);
+  }
+}
+
+.bomb {
+    position: absolute;
+    width: 200px;  
+    height: 200px;
+    background-image: url('1.webp');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+    top: -80px;
+    animation: fallDown 4s linear forwards;
+    z-index: 100;
+
+    
+    mix-blend-mode: screen; 
+}
+
+@keyframes fallDown {
+    0% {
+        top: -70px;
+    }
+    100% {
+        top: 105vh; 
+    }
+}
+
+
+
+.scoreboard {
+    position: absolute;
+    top: 20px;
+    left: 20px; 
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+#score {
+    margin-bottom: -5px; 
+}
+
+
+
+#game-status-bar b {
+    color: #ffaa00; 
+    font-size: 18px;
+}
+
+/* מפריד מעוצב */
+.divider {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+#game-status-bar {
+    background: rgba(15, 15, 25, 0.85); 
+    border: 2px solid #ffaa00; 
+    border-top: none; 
+    color: #ffffff;
+    padding: 8px 12px;
+    border-radius: 0 0 12px 12px; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column; 
+    gap: 6px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); 
+    direction: rtl;
+    width: 100%; 
+    box-sizing: border-box; 
+}
+
+
+.status-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+
+.highscore-row {
+    border-top: 1px solid rgba(255, 255, 255, 0.1); 
+    padding-top: 4px;
+}
+
+
+#game-status-bar b {
+    color: #ffaa00; 
+    font-size: 15px;
+}
+
+
+.divider {
+    color: rgba(255, 255, 255, 0.3);
+}
+    </style>
+</head>
+<body>
+    <div class="scoreboard">
+        <div id="score">0</div>
+        <div id="game-status-bar">
+            <div class="status-row">
+                <span>🎯 מטרה: <b id="target-score">20</b></span>
+                <span class="divider">|</span>
+                <span>🏆 שלב: <b id="level">1</b></span>
+            </div>
+            <div class="status-row highscore-row">
+                <span>👑 שיא אישי: <b id="high-score">0</b></span>
+                <span class="divider">|</span>
+                <span>💰 כסף: <b id="money-display">0</b> ₪</span>
+            </div>
+        </div>
+    </div>
+
+    <button id="shop-btn" type="button" style="position: fixed; top: 20px; left: 360px; width: 90px; height: 90px; border-radius: 50%; background: linear-gradient(135deg, #ffaa00, #ff5500); border: 4px solid #ffffff; color: #000; font-family: 'Segoe UI', Tahoma, sans-serif; font-weight: bold; font-size: 15px; cursor: pointer; z-index: 300; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 6px 20px rgba(255, 170, 0, 0.7);">
+        <span style="font-size: 28px; line-height: 1;">🛒</span>
+        <span>חנות</span>
+    </button>
+
+    <div id="shop-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.88); z-index: 1000; flex-direction: column; justify-content: center; align-items: center; direction: rtl; font-family: 'Segoe UI', Tahoma, sans-serif; text-align: center;">
+        <div style="background: linear-gradient(135deg, #141428, #241414); border: 3px solid #ffaa00; border-radius: 20px; padding: 30px; max-width: 450px; width: 90%; box-shadow: 0 10px 30px rgba(0,0,0,0.8);">
+            <h2 style="color: #ffaa00; font-size: 34px; margin: 0 0 10px 0;">🛒 חנות הארנה</h2>
+            <p style="color: #00ffcc; font-size: 20px; margin-bottom: 20px;">היתרה שלך: <b id="shop-money">0</b> ₪</p>
+
+            <button id="buy-next-level" type="button" style="width: 100%; padding: 14px; margin-bottom: 12px; font-size: 18px; font-weight: bold; border-radius: 12px; border: 2px solid #ffaa00; background: #222; color: #fff; cursor: pointer;">
+                ⏭️ דילוג לשלב הבא — 100 ₪
+            </button>
+
+            <button id="buy-level-100" type="button" style="width: 100%; padding: 14px; margin-bottom: 12px; font-size: 18px; font-weight: bold; border-radius: 12px; border: 2px solid #00ffcc; background: #222; color: #fff; cursor: pointer;">
+                🚀 קפיצה לשלב 100 — 500 ₪
+            </button>
+
+            <button id="buy-win-game" type="button" style="width: 100%; padding: 14px; margin-bottom: 20px; font-size: 18px; font-weight: bold; border-radius: 12px; border: 2px solid #ff3366; background: #222; color: #fff; cursor: pointer;">
+                🏆 סיום המשחק וניצחון — 20,000 ₪
+            </button>
+
+            <p id="shop-feedback" style="color: #ff4444; font-size: 16px; min-height: 22px; margin-bottom: 15px; font-weight: bold;"></p>
+
+            <button id="close-shop-btn" type="button" style="padding: 10px 28px; font-size: 18px; font-weight: bold; border-radius: 10px; border: none; background: #ffaa00; color: #000; cursor: pointer;">
+                ✖️ סגור חנות
+            </button>
+        </div>
+    </div>
+
+    <button id="btn"></button>
+
+    <div id="bonus-event" style="display: none; position: fixed; top: 18%; left: 50%; transform: translateX(-50%); z-index: 200; text-align: center; direction: rtl;">
+        <div id="bonus-timer" style="font-size: 26px; font-weight: bold; color: #ff3333; background: rgba(0,0,0,0.85); padding: 8px 18px; border-radius: 12px; border: 2px solid #ffaa00; margin-bottom: 12px;">
+            ⚡ 
+        </div>
+        <button id="bonus-ball" type="button" style="background-image: url('ball.avif'); width: 110px; height: 110px; background-size: contain; background-repeat: no-repeat; background-position: center; background-color: transparent; border: none; cursor: pointer; filter: drop-shadow(0 0 18px #ffaa00);"></button>
+    </div>
+
+    <div id="game-message" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); flex-direction: column; justify-content: center; align-items: center; z-index: 999; text-align: center; direction: rtl; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+        <h1 id="message-title" style="margin-bottom: 10px; font-size: 45px;"></h1>
+        <p id="message-sub" style="margin-bottom: 25px; font-size: 22px; color: #bbb;"></p>
+        <button id="restart-btn" style="padding: 12px 30px; font-size: 22px; cursor: pointer; background-color: #ffaa00; color: #000; border: none; border-radius: 10px; font-weight: bold;"></button>
+    </div>
+
+    <script src="code.js">
+
+const btn = document.getElementById("btn");
+const scoreText = document.getElementById("score");
+const targetText = document.getElementById("target-score");
+const levelText = document.getElementById("level");
+const highScoreText = document.getElementById("high-score");
+const moneyDisplay = document.getElementById("money-display");
+const gameMessage = document.getElementById("game-message");
+const messageTitle = document.getElementById("message-title");
+const messageSub = document.getElementById("message-sub");
+const restartBtn = document.getElementById("restart-btn");
+const bonusEvent = document.getElementById("bonus-event");
+const bonusTimerText = document.getElementById("bonus-timer");
+const bonusBall = document.getElementById("bonus-ball");
+
+const shopBtn = document.getElementById("shop-btn");
+const shopModal = document.getElementById("shop-modal");
+const shopMoney = document.getElementById("shop-money");
+const shopFeedback = document.getElementById("shop-feedback");
+const closeShopBtn = document.getElementById("close-shop-btn");
+const buyNextLevelBtn = document.getElementById("buy-next-level");
+const buyLevel100Btn = document.getElementById("buy-level-100");
+const buyWinGameBtn = document.getElementById("buy-win-game");
+
+let score = 0;
+let currentLevel = 1;
+let money = localStorage.getItem("football_money") ? parseInt(localStorage.getItem("football_money")) : 0;
+let spawnInterval;
+let isMusicPlaying = false;
+let bonusCheckInterval;
+let bonusCountdownInterval;
+let isBonusActive = false;
+
+let highScore = localStorage.getItem("football_highscore") ? parseInt(localStorage.getItem("football_highscore")) : 0;
+if (highScoreText) highScoreText.textContent = highScore;
+
+function getTargetScore(level) {
+    return level * 20;
+}
+
+function updateMoneyUI() {
+    localStorage.setItem("football_money", money);
+    if (moneyDisplay) moneyDisplay.textContent = money;
+    if (shopMoney) shopMoney.textContent = money;
+}
+
+updateMoneyUI();
+
+let music = new Audio('mixkit-stadium-chaotic-loud-applause-drums-and-chants-363.wav');
+music.volume = 0.5;
+music.loop = true;
+
+function startMusic() {
+    if (!isMusicPlaying) {
+        music.play().then(function() { isMusicPlaying = true; }).catch(function(e) {});
+    }
+}
+
+function addScore() {
+    score++;
+    scoreText.textContent = score;
+    startMusic();
+    if (score > highScore) {
+        highScore = score;
+        if (highScoreText) highScoreText.textContent = highScore;
+        localStorage.setItem("football_highscore", highScore);
+    }
+    if (score >= getTargetScore(currentLevel)) {
+        checkGameStatus(true);
+    }
+}
+
+btn.addEventListener("click", addScore);
+
+function spawnBomb() {
+    if (shopModal.style.display === "flex") return;
+    const bomb = document.createElement('div');
+    bomb.classList.add('bomb');
+    bomb.style.left = Math.floor(Math.random() * (window.innerWidth - 60)) + 'px';
+    let speed = Math.max(0.8, 3.5 - (currentLevel * 0.4));
+    bomb.style.animation = 'fallDown ' + speed + 's linear forwards';
+    document.body.appendChild(bomb);
+
+    bomb.addEventListener('click', function(e) {
+        e.stopPropagation();
+        bomb.style.backgroundImage = "url('shalom.jpg')";
+        bomb.style.pointerEvents = "none";
+        document.body.style.backgroundColor = "darkred";
+        setTimeout(function() { document.body.style.backgroundColor = ""; }, 200);
+        document.querySelectorAll('.bomb').forEach(function(b) { b.remove(); });
+        score = 0;
+        scoreText.textContent = score;
+        checkGameStatus(false);
+    });
+
+    setTimeout(function() { bomb.remove(); }, speed * 1000);
+}
+
+function startBonusEvent() {
+    if (isBonusActive || gameMessage.style.display === "flex" || shopModal.style.display === "flex") return;
+    isBonusActive = true;
+    let timeLeft = 3.0;
+    bonusTimerText.textContent = "לחץ מהר! " + timeLeft.toFixed(1) + " שניות";
+    bonusEvent.style.display = "block";
+    bonusEvent.style.left = (Math.floor(Math.random() * 60) + 20) + "%";
+    bonusEvent.style.top = (Math.floor(Math.random() * 45) + 20) + "%";
+
+    bonusCountdownInterval = setInterval(function() {
+        timeLeft -= 0.1;
+        if (timeLeft <= 0) {
+            failBonusEvent();
+        } else {
+            bonusTimerText.textContent = "לחץ מהר! " + timeLeft.toFixed(1) + " שניות";
+        }
+    }, 100);
+}
+
+function stopBonusEvent() {
+    clearInterval(bonusCountdownInterval);
+    isBonusActive = false;
+    bonusEvent.style.display = "none";
+}
+
+function failBonusEvent() {
+    stopBonusEvent();
+    document.body.style.backgroundColor = "darkred";
+    setTimeout(function() { document.body.style.backgroundColor = ""; }, 250);
+    if (currentLevel > 1) {
+        currentLevel--;
+    }
+    score = 0;
+    scoreText.textContent = score;
+    levelText.textContent = currentLevel;
+    targetText.textContent = getTargetScore(currentLevel);
+    clearInterval(spawnInterval);
+    spawnInterval = setInterval(spawnBomb, Math.max(300, 1000 - (currentLevel * 120)));
+}
+
+bonusBall.addEventListener("click", function(e) {
+    e.stopPropagation();
+    stopBonusEvent();
+    score += 5;
+    scoreText.textContent = score;
+    if (score >= getTargetScore(currentLevel)) {
+        checkGameStatus(true);
+    }
+});
+
+// --- מערכת החנות ---
+shopBtn.addEventListener("click", function(e) {
+    e.stopPropagation();
+    stopBonusEvent();
+    document.querySelectorAll('.bomb').forEach(function(b) { b.remove(); });
+    shopFeedback.textContent = "";
+    updateMoneyUI();
+    shopModal.style.display = "flex";
+});
+
+closeShopBtn.addEventListener("click", function() {
+    shopModal.style.display = "none";
+});
+
+buyNextLevelBtn.addEventListener("click", function() {
+    if (money >= 100) {
+        money -= 100;
+        currentLevel++;
+        updateMoneyUI();
+        levelText.textContent = currentLevel;
+        shopModal.style.display = "none";
+        startNewGame();
+    } else {
+        shopFeedback.textContent = "אין לך מספיק כסף! צריך 100 ₪.";
+    }
+});
+
+buyLevel100Btn.addEventListener("click", function() {
+    if (money >= 500) {
+        money -= 500;
+        currentLevel = 100;
+        updateMoneyUI();
+        levelText.textContent = currentLevel;
+        shopModal.style.display = "none";
+        startNewGame();
+    } else {
+        shopFeedback.textContent = "אין לך מספיק כסף! צריך 500 ₪.";
+    }
+});
+
+buyWinGameBtn.addEventListener("click", function() {
+    if (money >= 20000) {
+        money -= 20000;
+        updateMoneyUI();
+        shopModal.style.display = "none";
+        triggerGrandVictory();
+    } else {
+        shopFeedback.textContent = "אין לך מספיק כסף! צריך 20,000 ₪.";
+    }
+});
+
+function triggerGrandVictory() {
+    clearInterval(spawnInterval);
+    clearInterval(bonusCheckInterval);
+    stopBonusEvent();
+    document.querySelectorAll('.bomb').forEach(function(b) { b.remove(); });
+    messageTitle.textContent = "🏆 אלוף העולם! ניצחון מוחלט! 🏆";
+    messageTitle.style.color = "#00ffcc";
+    messageSub.innerHTML = "סיימת את המשחק בהצלחה! יתרה שמורה: " + money + " ₪";
+    restartBtn.textContent = "לשחק שוב מההתחלה";
+    restartBtn.onclick = function() {
+        currentLevel = 1;
+        updateMoneyUI();
+        levelText.textContent = currentLevel;
+        startNewGame();
+    };
+    gameMessage.style.display = "flex";
+}
+
+function checkGameStatus(isWin) {
+    clearInterval(spawnInterval);
+    clearInterval(bonusCheckInterval);
+    stopBonusEvent();
+    document.querySelectorAll('.bomb').forEach(function(b) { b.remove(); });
+    const currentTarget = getTargetScore(currentLevel);
+
+    if (isWin) {
+        if (currentTarget >= 200 && currentLevel < 100) {
+            triggerGrandVictory();
+            return;
+        }
+        messageTitle.textContent = "LEVEL COMPLETED!";
+        messageTitle.style.color = "#ffaa00";
+        messageSub.innerHTML = "השגת " + currentTarget + " נקודות!";
+        restartBtn.textContent = "עלה לשלב " + (currentLevel + 1) + " (+10 ₪)";
+        restartBtn.onclick = function() {
+            currentLevel++;
+            money += 10;
+            updateMoneyUI();
+            levelText.textContent = currentLevel;
+            startNewGame();
+        };
+    } else {
+        messageTitle.textContent = "נפסלת מפצצה!";
+        messageTitle.style.color = "#ff3333";
+        messageSub.innerHTML = "נסה שוב את שלב " + currentLevel;
+        restartBtn.textContent = "נסה שוב";
+        restartBtn.onclick = function() { startNewGame(); };
+    }
+    gameMessage.style.display = "flex";
+}
+
+function startNewGame() {
+    score = 0;
+    scoreText.textContent = score;
+    targetText.textContent = getTargetScore(currentLevel);
+    gameMessage.style.display = "none";
+    clearInterval(spawnInterval);
+    clearInterval(bonusCheckInterval);
+    stopBonusEvent();
+    spawnInterval = setInterval(spawnBomb, Math.max(300, 1000 - (currentLevel * 120)));
+    bonusCheckInterval = setInterval(function() {
+        if (Math.random() < 0.35) startBonusEvent();
+    }, 5000);
+}
+
+function showRulesScreen() {
+    clearInterval(spawnInterval);
+    clearInterval(bonusCheckInterval);
+    stopBonusEvent();
+    messageTitle.textContent = "חוקי הארנה!";
+    messageTitle.style.color = "#ffaa00";
+    messageSub.innerHTML = "1. לחץ על הכדור לצבור נקודות<br>2. היזהר מפצצות<br>3. כל שלב מעניק 10 ₪ לקופה (נשמר תמיד!)<br>4. היכנס לחנות למעלה כדי לקנות שלבים";
+    restartBtn.textContent = "התחל משחק!";
+    restartBtn.onclick = function() {
+        startMusic();
+        startNewGame();
+    };
+    gameMessage.style.display = "flex";
+}
+
+showRulesScreen();
+
+    </script>
+</body>
+</html>
